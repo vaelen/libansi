@@ -184,16 +184,16 @@ int test_ansi_hidden_off(void) {
 int test_ansi_fg_basic_color(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_fg_buffer(buffer, TEST_BUFFER_SIZE, ANSI_COLOR_RED);
-    ASSERT_STR_EQ("\033[2;31m", buffer);
-    ASSERT_EQ(7, result);
+    ASSERT_STR_EQ("\033[31m", buffer);
+    ASSERT_EQ(5, result);
     return 1;
 }
 
 int test_ansi_fg_bright_color(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_fg_buffer(buffer, TEST_BUFFER_SIZE, ANSI_COLOR_BRIGHT_RED);
-    ASSERT_STR_EQ("\033[1;31m", buffer);
-    ASSERT_EQ(7, result);
+    ASSERT_STR_EQ("\033[91m", buffer);
+    ASSERT_EQ(5, result);
     return 1;
 }
 
@@ -313,7 +313,7 @@ int test_ansi_parse_tags_color(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "[[fg 1]]Red text[[!fg]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("\033[2;31mRed text\033[39m", output);
+    ASSERT_STR_EQ("\033[31mRed text\033[39m", output);
     return 1;
 }
 
@@ -353,16 +353,16 @@ int test_invalid_color(void) {
 int test_ansi_fg_color_0_7_dim(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_fg_buffer(buffer, TEST_BUFFER_SIZE, 0);  /* Black with dim */
-    ASSERT_STR_EQ("\033[2;30m", buffer);
-    ASSERT_EQ(7, result);
+    ASSERT_STR_EQ("\033[30m", buffer);
+    ASSERT_EQ(5, result);
     return 1;
 }
 
 int test_ansi_fg_color_8_15_bright(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_fg_buffer(buffer, TEST_BUFFER_SIZE, 8);  /* Bright black */
-    ASSERT_STR_EQ("\033[1;30m", buffer);
-    ASSERT_EQ(7, result);
+    ASSERT_STR_EQ("\033[90m", buffer);
+    ASSERT_EQ(5, result);
     return 1;
 }
 
@@ -386,7 +386,7 @@ int test_ansi_parse_tags_color_name_red(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "[[fg red]]Red text[[!fg]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("\033[2;31mRed text\033[39m", output);
+    ASSERT_STR_EQ("\033[31mRed text\033[39m", output);
     return 1;
 }
 
@@ -394,7 +394,7 @@ int test_ansi_parse_tags_color_name_bright_blue(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "[[fg bright_blue]]Blue text[[!fg]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("\033[1;34mBlue text\033[39m", output);
+    ASSERT_STR_EQ("\033[94mBlue text\033[39m", output);
     return 1;
 }
 
@@ -472,7 +472,7 @@ int test_ansi_parse_tags_stateful_complete_tag(void) {
     ansi_parse_tags_stateful(&state, input, strlen(input), 
                              output, TEST_BUFFER_SIZE, &bytes_consumed);
     
-    ASSERT_STR_EQ("\033[2;31mRed text\033[39m", output);
+    ASSERT_STR_EQ("\033[31mRed text\033[39m", output);
     ASSERT_EQ((int)strlen(input), bytes_consumed);
     return 1;
 }
@@ -480,16 +480,16 @@ int test_ansi_parse_tags_stateful_complete_tag(void) {
 int test_ansi_color_basic_colors(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_color_buffer(buffer, TEST_BUFFER_SIZE, ANSI_COLOR_RED, ANSI_COLOR_BLUE);
-    ASSERT_STR_EQ("\033[2;31;2;44m", buffer);
-    ASSERT_EQ(12, result);
+    ASSERT_STR_EQ("\033[31;44m", buffer);
+    ASSERT_EQ(8, result);
     return 1;
 }
 
 int test_ansi_color_bright_colors(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_color_buffer(buffer, TEST_BUFFER_SIZE, ANSI_COLOR_BRIGHT_GREEN, ANSI_COLOR_BRIGHT_YELLOW);
-    ASSERT_STR_EQ("\033[1;32;103m", buffer);
-    ASSERT_EQ(11, result);
+    ASSERT_STR_EQ("\033[92;103m", buffer);
+    ASSERT_EQ(9, result);
     return 1;
 }
 
@@ -504,8 +504,8 @@ int test_ansi_color_256_colors(void) {
 int test_ansi_color_mixed_ranges(void) {
     char buffer[TEST_BUFFER_SIZE];
     int result = ansi_color_buffer(buffer, TEST_BUFFER_SIZE, ANSI_COLOR_RED, ANSI_COLOR_BRIGHT_WHITE);
-    ASSERT_STR_EQ("\033[2;31;107m", buffer);
-    ASSERT_EQ(11, result);
+    ASSERT_STR_EQ("\033[31;107m", buffer);
+    ASSERT_EQ(9, result);
     return 1;
 }
 
@@ -523,7 +523,7 @@ int test_ansi_parse_tags_color_tag_numbers(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "[[color 1,4]]Red on blue[[reset]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("\033[2;31;2;44mRed on blue\033[0m", output);
+    ASSERT_STR_EQ("\033[31;44mRed on blue\033[0m", output);
     return 1;
 }
 
@@ -531,7 +531,7 @@ int test_ansi_parse_tags_color_tag_names(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "[[color red,bright_green]]Text[[reset]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("\033[2;31;102mText\033[0m", output);
+    ASSERT_STR_EQ("\033[31;102mText\033[0m", output);
     return 1;
 }
 
@@ -587,7 +587,7 @@ int test_ansi_parse_escape_sequences_mixed(void) {
     char output[TEST_BUFFER_SIZE];
     const char *input = "\\[[fg red]]Escaped tag\\x20and\\x20hex\\n[[fg blue]]Real tag[[!fg]]";
     ansi_parse_tags_buffer(input, output, TEST_BUFFER_SIZE);
-    ASSERT_STR_EQ("[[fg red]]Escaped tag and hex\n\033[2;34mReal tag\033[39m", output);
+    ASSERT_STR_EQ("[[fg red]]Escaped tag and hex\n\033[34mReal tag\033[39m", output);
     return 1;
 }
 

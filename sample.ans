@@ -1,0 +1,10 @@
+[[fg bright_white]]
+[[bg bright_blue]]
+[[clear screen]]
+[[home]]
+This is a file with ANSI markup.
+We can [[u]]underline[[!u]], [[s]]strikethrough[[!s]], and [[fg red]]change [[color bright_red,black]]colors![[color bright_green,bright_blue]]
+[[move 5,20]][[clear line]][[color bright_green,black]][[blink]]AMAZING![[!blink]] [[fg bright_white]][[bg yellow]][[b]]Bold[[!b]] Bright [[fg white]]Dim
+[[move 10,0]][[reset]][[clear down]]
+
+

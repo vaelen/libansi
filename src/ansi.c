@@ -174,11 +174,11 @@ int ansi_fg_buffer(char *buffer, int bufsize, int color) {
     }
     
     if (color <= 7) {
-        /* Basic colors (0-7) with dim attribute for compatibility */
-        sprintf(sequence, "\033[2;%dm", 30 + color);
+        /* Basic colors (0-7) */
+        sprintf(sequence, "\033[%dm", 30 + color);
     } else if (color <= 15) {
-        /* Bright colors (8-15) with bright attribute for compatibility */
-        sprintf(sequence, "\033[1;%dm", 30 + (color - 8));
+        /* Bright colors (8-15) using aixterm codes */
+        sprintf(sequence, "\033[%dm", 90 + (color - 8));
     } else {
         /* 256 colors */
         sprintf(sequence, "\033[38;5;%dm", color);
@@ -193,11 +193,11 @@ int ansi_fg(FILE *file, int color) {
     }
     
     if (color <= 7) {
-        /* Basic colors (0-7) with dim attribute for compatibility */
-        return fprintf(file, "\033[2;%dm", 30 + color);
+        /* Basic colors (0-7) */
+        return fprintf(file, "\033[%dm", 30 + color);
     } else if (color <= 15) {
-        /* Bright colors (8-15) with bright attribute for compatibility */
-        return fprintf(file, "\033[1;%dm", 30 + (color - 8));
+        /* Bright colors (8-15) using aixterm codes */
+        return fprintf(file, "\033[%dm", 90 + (color - 8));
     } else {
         /* 256 colors */
         return fprintf(file, "\033[38;5;%dm", color);
@@ -269,16 +269,16 @@ int ansi_color(FILE *file, int fg_color, int bg_color) {
     
     /* Generate foreground part */
     if (fg_color <= 7) {
-        sprintf(fg_part, "2;%d", 30 + fg_color);
+        sprintf(fg_part, "%d", 30 + fg_color);
     } else if (fg_color <= 15) {
-        sprintf(fg_part, "1;%d", 30 + (fg_color - 8));
+        sprintf(fg_part, "%d", 90 + (fg_color - 8));
     } else {
         sprintf(fg_part, "38;5;%d", fg_color);
     }
     
     /* Generate background part */
     if (bg_color <= 7) {
-        sprintf(bg_part, "2;%d", 40 + bg_color);
+        sprintf(bg_part, "%d", 40 + bg_color);
     } else if (bg_color <= 15) {
         sprintf(bg_part, "%d", 100 + (bg_color - 8));
     } else {
@@ -298,16 +298,16 @@ int ansi_color_buffer(char *buffer, int bufsize, int fg_color, int bg_color) {
     
     /* Generate foreground part */
     if (fg_color <= 7) {
-        sprintf(fg_part, "2;%d", 30 + fg_color);
+        sprintf(fg_part, "%d", 30 + fg_color);
     } else if (fg_color <= 15) {
-        sprintf(fg_part, "1;%d", 30 + (fg_color - 8));
+        sprintf(fg_part, "%d", 90 + (fg_color - 8));
     } else {
         sprintf(fg_part, "38;5;%d", fg_color);
     }
     
     /* Generate background part */
     if (bg_color <= 7) {
-        sprintf(bg_part, "2;%d", 40 + bg_color);
+        sprintf(bg_part, "%d", 40 + bg_color);
     } else if (bg_color <= 15) {
         sprintf(bg_part, "%d", 100 + (bg_color - 8));
     } else {
@@ -407,16 +407,16 @@ static int generate_color_sequence(char *escape_seq, int fg_color, int bg_color)
     
     /* Generate foreground part */
     if (fg_color <= 7) {
-        sprintf(fg_part, "2;%d", 30 + fg_color);
+        sprintf(fg_part, "%d", 30 + fg_color);
     } else if (fg_color <= 15) {
-        sprintf(fg_part, "1;%d", 30 + (fg_color - 8));
+        sprintf(fg_part, "%d", 90 + (fg_color - 8));
     } else {
         sprintf(fg_part, "38;5;%d", fg_color);
     }
     
     /* Generate background part */
     if (bg_color <= 7) {
-        sprintf(bg_part, "2;%d", 40 + bg_color);
+        sprintf(bg_part, "%d", 40 + bg_color);
     } else if (bg_color <= 15) {
         sprintf(bg_part, "%d", 100 + (bg_color - 8));
     } else {
@@ -598,9 +598,9 @@ int ansi_parse_tags_buffer(const char *input, char *output, int output_size) {
                         }
                         if (color >= 0 && color <= 255) {
                             if (color <= 7) {
-                                sprintf(escape_seq, "\033[2;%dm", 30 + color);
+                                sprintf(escape_seq, "\033[%dm", 30 + color);
                             } else if (color <= 15) {
-                                sprintf(escape_seq, "\033[1;%dm", 30 + (color - 8));
+                                sprintf(escape_seq, "\033[%dm", 90 + (color - 8));
                             } else {
                                 sprintf(escape_seq, "\033[38;5;%dm", color);
                             }
@@ -844,9 +844,9 @@ int ansi_parse_tags_stateful(ansi_parse_state_t *state, const char *input, int i
                         }
                         if (color >= 0 && color <= 255) {
                             if (color <= 7) {
-                                sprintf(escape_seq, "\033[2;%dm", 30 + color);
+                                sprintf(escape_seq, "\033[%dm", 30 + color);
                             } else if (color <= 15) {
-                                sprintf(escape_seq, "\033[1;%dm", 30 + (color - 8));
+                                sprintf(escape_seq, "\033[%dm", 90 + (color - 8));
                             } else {
                                 sprintf(escape_seq, "\033[38;5;%dm", color);
                             }
